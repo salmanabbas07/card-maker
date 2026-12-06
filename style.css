@@ -6,10 +6,16 @@
     font-family: sans-serif;
 }
 
+html,
 body {
-    background: url(img/page_bg2.jpg);
-    background-size: cover;
-    background-repeat: no-repeat;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    background: url(img/page_bg2.jpg) center center / cover no-repeat;
+    background-color: #16042a;
 }
 
 hr {
@@ -21,18 +27,22 @@ hr {
     justify-content: space-between;
     align-items: flex-start;
     gap: 40px;
-    padding: 40px;
+    padding: 32px 40px 40px;
     flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 #left {
-    flex: 1;
-    min-width: 350px;
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .right-side {
-    flex: 1;
-    min-width: 350px;
+    flex: 1 1 0;
+    min-width: 0;
+    border: 1px solid red !important;
+    margin-top: 110px;
 }
 
 .make-btn {
@@ -40,168 +50,345 @@ hr {
 }
 
 #right {
-
     width: 100%;
     min-height: 350px;
-
-    background: url(img/card.jpg) center;
-    background-size: cover;
-    background-repeat: no-repeat;
+    background: url(img/card.jpg) center / cover no-repeat;
     /* border: 1px solid red  !important; */
     overflow: hidden;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
 }
 
-.right-side {
-    border: 1px solid red !important;
-    margin-top: 140px;
-
-}
-
 #number p {
-
     color: red !important;
     text-align: right;
-    margin-right: 20px;
-
+    margin: 0 20px 6px 16px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .name h2 {
-
     color: yellow;
     margin-left: 30px;
+    margin-right: 20px;
     font-weight: bold;
-
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .infor p {
-
     margin-left: 30px;
-    width: 85%;
+    margin-right: 20px;
+    width: auto;
+    max-width: 100%;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
     word-break: break-word;
-
 }
 
 #card_pri {
-
     width: 100%;
     display: flex;
     justify-content: space-evenly;
     align-items: center;
-
+    flex-wrap: wrap;
+    gap: 10px;
     padding: 10px;
-
     border-left: 3px solid white;
     border-right: 3px solid white;
     border-bottom: 3px solid white;
-
 }
 
-.action-btn {
-
+#card_pri .action-btn {
     margin: 0;
-    width: 22%;
-
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
 }
 
-@media(max-width:768px) {
-
+/* Large displays (1920px+) */
+@media (min-width: 1921px) {
     .main {
-
-        flex-direction: column;
-
+        max-width: 1560px;
+        gap: 56px;
+        padding: 48px 40px;
     }
 
-    #left-main {
-        /* border: 1px solid red; */
-        display: flex;
-        justify-content: center;
+    .right-side {
+        margin-top: 120px;
+    }
+
+    #right {
+        min-height: 390px;
+    }
+}
+
+/* Small laptops (1025px–1366px) & landscape tablets */
+@media (max-width: 1200px) {
+    .main {
+        padding: 28px 24px;
+        gap: 24px;
+    }
+
+    #left.p-5 {
+        padding: 24px !important;
+    }
+
+    .right-side {
+        margin-top: 90px;
+    }
+
+    #card_pri {
+        gap: 8px;
+        padding: 10px 8px;
+    }
+
+    #card_pri .action-btn {
+        font-size: 14px;
+        padding: 6px 4px;
+    }
+}
+
+/* Tablets (768px–1024px portrait / narrow landscape) */
+@media (max-width: 991px) {
+    .main {
+        flex-direction: column;
         align-items: center;
-        flex-direction: column;
+        padding: 24px 24px 36px;
+        gap: 28px;
     }
 
-
-    #left-main input {
-        /* border: 1px solid red; */
-        width: 100% !important;
+    #left,
+    .right-side {
+        flex: none;
+        width: 100%;
+        max-width: 640px;
     }
 
+    .right-side {
+        margin-top: 0;
+    }
+
+    #left.p-5 {
+        padding: 24px !important;
+    }
+
+    #left-main input,
     #left-main textarea {
         width: 100% !important;
     }
 
-
-    #left,
-    .right-side {
-
-        width: 100%;
-
+    #left-main .make-btn {
+        width: 100% !important;
+        max-width: 280px;
+        display: block;
+        margin: 0 auto;
+        min-height: 44px;
     }
 
     #right {
-
-        min-height: 320px;
-
+        min-height: 340px;
     }
 
-    .make-btn {
+    #card_pri .action-btn {
+        font-size: 14px;
+        min-height: 42px;
+    }
+}
 
+/* Large mobile devices (481px–767px) */
+@media (max-width: 767px) {
+    .main {
+        padding: 16px 16px 28px;
+        gap: 24px;
+    }
+
+    #left,
+    .right-side {
+        max-width: 100%;
+    }
+
+    #left.p-5 {
+        padding: 16px !important;
+    }
+
+    #left h3 {
+        font-size: 1.25rem;
+    }
+
+    #left-main .make-btn {
+        max-width: 100%;
         width: 100% !important;
-
     }
 
-    .action-btn {
+    #right {
+        min-height: 310px;
+    }
 
-        font-size: 12px;
-        width: 23%;
-
+    #number p {
+        margin-right: 16px;
+        margin-left: 16px;
     }
 
     .name h2 {
-
-        font-size: 28px;
-
+        font-size: 26px;
+        margin-left: 20px;
+        margin-right: 16px;
     }
 
     .infor p {
-
-        width: 90%;
-
+        margin-left: 20px;
+        margin-right: 16px;
     }
 
+    #card_pri .action-btn {
+        font-size: 13px;
+        padding: 6px 4px;
+        min-height: 42px;
+    }
+}
+
+/* Standard mobile devices (376px–480px) */
+@media (max-width: 480px) {
+    body h1 {
+        font-size: 1.75rem;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    body > p {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .main {
+        padding: 12px 12px 24px;
+        gap: 20px;
+    }
+
+    #left.p-5 {
+        padding: 12px !important;
+    }
+
+    #left h3 {
+        font-size: 1.125rem;
+    }
+
+    #right {
+        min-height: 290px;
+    }
+
+    #number p {
+        margin-right: 12px;
+        margin-left: 12px;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .name h2 {
+        font-size: 24px;
+        margin-left: 14px;
+        margin-right: 14px;
+    }
+
+    .infor p {
+        margin-left: 14px;
+        margin-right: 14px;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    #card_pri {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    #card_pri .action-btn {
+        font-size: 12px;
+        padding: 6px 2px;
+        min-height: 42px;
+    }
+}
+
+/* Small mobile devices (320px–375px) */
+@media (max-width: 375px) {
+    body h1 {
+        font-size: 1.55rem;
+    }
+
+    .main {
+        padding: 10px 8px 20px;
+        gap: 18px;
+    }
+
+    #left.p-5 {
+        padding: 10px !important;
+    }
+
+    #left h3 {
+        font-size: 1.05rem;
+    }
+
+    #right {
+        min-height: 270px;
+    }
+
+    #number p {
+        margin-right: 10px;
+        margin-left: 10px;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .name h2 {
+        font-size: 21px;
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    .infor p {
+        margin-left: 10px;
+        margin-right: 10px;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    #card_pri {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    #card_pri .action-btn {
+        flex: 1 1 calc(50% - 4px);
+        font-size: 13px;
+        padding: 8px 6px;
+        min-height: 42px;
+    }
 }
 
 @media print {
-
-    @media print {
-
-        body * {
-            visibility: hidden;
-        }
-
-        #right,
-        #right * {
-            visibility: visible;
-        }
-
-        #right {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            border: none !important;
-
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-
-        #card_pri {
-            display: none;
-        }
-
+    body * {
+        visibility: hidden;
     }
 
+    #right,
+    #right * {
+        visibility: visible;
+    }
+
+    #right {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    #card_pri {
+        display: none;
+    }
 }
 
 @page {
