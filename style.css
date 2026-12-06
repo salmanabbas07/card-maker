@@ -45,18 +45,11 @@ hr {
     margin-top: 110px;
 }
 
-.make-btn {
-    margin-left: 0;
-}
-
 #right {
     width: 100%;
     min-height: 350px;
     background: url(img/card.jpg) center / cover no-repeat;
-    /* border: 1px solid red  !important; */
     overflow: hidden;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
 }
 
 #number p {
@@ -79,8 +72,6 @@ hr {
 .infor p {
     margin-left: 30px;
     margin-right: 20px;
-    width: auto;
-    max-width: 100%;
     margin-bottom: 10px;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -94,13 +85,11 @@ hr {
     flex-wrap: wrap;
     gap: 10px;
     padding: 10px;
-    border-left: 3px solid white;
-    border-right: 3px solid white;
-    border-bottom: 3px solid white;
+    border: 3px solid white;
+    border-top: none;
 }
 
 #card_pri .action-btn {
-    margin: 0;
     flex: 1 1 0;
     min-width: 0;
     min-height: 40px;
@@ -169,10 +158,6 @@ hr {
         margin-top: 0;
     }
 
-    #left.p-5 {
-        padding: 24px !important;
-    }
-
     #left-main input,
     #left-main textarea {
         width: 100% !important;
@@ -191,7 +176,6 @@ hr {
     }
 
     #card_pri .action-btn {
-        font-size: 14px;
         min-height: 42px;
     }
 }
@@ -218,7 +202,6 @@ hr {
 
     #left-main .make-btn {
         max-width: 100%;
-        width: 100% !important;
     }
 
     #right {
@@ -227,7 +210,6 @@ hr {
 
     #number p {
         margin-right: 16px;
-        margin-left: 16px;
     }
 
     .name h2 {
@@ -243,8 +225,6 @@ hr {
 
     #card_pri .action-btn {
         font-size: 13px;
-        padding: 6px 4px;
-        min-height: 42px;
     }
 }
 
@@ -306,7 +286,6 @@ hr {
     #card_pri .action-btn {
         font-size: 12px;
         padding: 6px 2px;
-        min-height: 42px;
     }
 }
 
@@ -337,7 +316,6 @@ hr {
         margin-right: 10px;
         margin-left: 10px;
         font-size: 13px;
-        margin-bottom: 4px;
     }
 
     .name h2 {
@@ -355,27 +333,23 @@ hr {
 
     #card_pri {
         gap: 8px;
-        padding: 8px;
     }
 
     #card_pri .action-btn {
         flex: 1 1 calc(50% - 4px);
         font-size: 13px;
         padding: 8px 6px;
-        min-height: 42px;
     }
 }
 
 @media print {
     html,
     body {
-        width: 100% !important;
         height: auto !important;
         min-height: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
-        background-image: none !important;
         overflow: visible !important;
     }
 
@@ -386,11 +360,7 @@ hr {
     }
 
     .main {
-        display: flex !important;
         justify-content: center !important;
-        align-items: flex-start !important;
-        flex-wrap: nowrap !important;
-        width: 100% !important;
         max-width: none !important;
         margin: 0 !important;
         padding: 20mm 12mm !important;
@@ -402,35 +372,20 @@ hr {
         width: 100% !important;
         max-width: 600px !important;
         margin: 0 auto !important;
-        padding: 0 !important;
         border: none !important;
     }
 
     #right {
-        position: static !important;
-        width: 100% !important;
         min-height: 360px !important;
-        height: auto !important;
         margin: 0 auto !important;
         padding: 12px !important;
-        background: url(img/card.jpg) center / cover no-repeat !important;
-        background-color: #16042a !important;
+        background: url(img/card.jpg) center / cover no-repeat #16042a !important;
         border: none !important;
         border-radius: 14px !important;
-        overflow: hidden !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-    }
-
-    #right * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
-
-    #number p {
-        color: red !important;
     }
 
     .name h2 {
