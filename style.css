@@ -107,7 +107,7 @@ hr {
 }
 
 /* Large displays (1920px+) */
-@media (min-width: 1921px) {
+@media screen and (min-width: 1921px) {
     .main {
         max-width: 1560px;
         gap: 56px;
@@ -124,7 +124,7 @@ hr {
 }
 
 /* Small laptops (1025px–1366px) & landscape tablets */
-@media (max-width: 1200px) {
+@media screen and (max-width: 1200px) {
     .main {
         padding: 28px 24px;
         gap: 24px;
@@ -150,7 +150,7 @@ hr {
 }
 
 /* Tablets (768px–1024px portrait / narrow landscape) */
-@media (max-width: 991px) {
+@media screen and (max-width: 991px) {
     .main {
         flex-direction: column;
         align-items: center;
@@ -197,7 +197,7 @@ hr {
 }
 
 /* Large mobile devices (481px–767px) */
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
     .main {
         padding: 16px 16px 28px;
         gap: 24px;
@@ -249,7 +249,7 @@ hr {
 }
 
 /* Standard mobile devices (376px–480px) */
-@media (max-width: 480px) {
+@media screen and (max-width: 480px) {
     body h1 {
         font-size: 1.75rem;
         padding-left: 12px;
@@ -311,7 +311,7 @@ hr {
 }
 
 /* Small mobile devices (320px–375px) */
-@media (max-width: 375px) {
+@media screen and (max-width: 375px) {
     body h1 {
         font-size: 1.55rem;
     }
@@ -367,27 +367,79 @@ hr {
 }
 
 @media print {
-    body * {
-        visibility: hidden;
+    html,
+    body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        overflow: visible !important;
     }
 
-    #right,
-    #right * {
-        visibility: visible;
+    body > :not(.main),
+    #left,
+    #card_pri {
+        display: none !important;
+    }
+
+    .main {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 20mm 12mm !important;
+        gap: 0 !important;
+    }
+
+    .right-side {
+        flex: none !important;
+        width: 100% !important;
+        max-width: 600px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        border: none !important;
     }
 
     #right {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
+        position: static !important;
+        width: 100% !important;
+        min-height: 360px !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        padding: 12px !important;
+        background: url(img/card.jpg) center / cover no-repeat !important;
+        background-color: #16042a !important;
         border: none !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 
-    #card_pri {
-        display: none;
+    #right * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    #number p {
+        color: red !important;
+    }
+
+    .name h2 {
+        color: yellow !important;
+        font-size: 32px;
+    }
+
+    .infor p {
+        color: white !important;
     }
 }
 
